@@ -1,1 +1,1 @@
-Welcome to the Guides wiki!
+[Mylet Development Guide](https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide)
