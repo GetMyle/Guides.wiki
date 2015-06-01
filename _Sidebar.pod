@@ -1,4 +1,4 @@
-####[Overview](#overview)
+__[Overview](#overview)__
 - [What is mylet?](#what-is-mylet)
 - [What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
 
