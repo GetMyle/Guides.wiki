@@ -1,11 +1,11 @@
 ####[Overview](#overview)
-[What is mylet?](#what-is-mylet)
-[What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
+- [What is mylet?](#what-is-mylet)
+- [What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
 
-####[Get started!](#get-started)
-[Get started!](#creating-first-mylet)
-[Get started!](#development-environment)
-[Get started!](#mylet-files)
+__[Get started!](#get-started)
+- [Creating first mylet!](#creating-first-mylet)
+- [Development environment!](#development-environment)
+- [Mylet files!](#mylet-files)
 
 https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#mylet-configuration
 https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#configuration-files
