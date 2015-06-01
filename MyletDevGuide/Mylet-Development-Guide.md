@@ -4,7 +4,7 @@
 
 Mylet is a custom user app that can be run in context of user's MYLE account in smart-phone and in browser and also perform some lightweight server code.
 
-You can think of a mylet as of a tool that transforms user's data into desired output. Users install mylets throught MYLE market.
+You can think of a mylet as of a tool that transforms user's data into desired output. Users install mylets through MYLE market.
 
 
 ### What skills are required to develop a mylet?
@@ -26,7 +26,7 @@ Creating simple mylet is as easy as couple of clicks:
  3. Provide title for the mylet and click `Create` button
  4. On constructor page click `Build & Run` toolbar button
  
-Congratulations you have just created and run your first mylet! Let's take a cloer look at mylet structure.
+Congratulations you have just created and run your first mylet! Let's take a closer look at mylet structure.
 
 
 ### Development environment
@@ -103,7 +103,7 @@ Where
  - `tableStore` - path to a folder where to look for `*.table` files
  - `config` - an object representing mylet custom configuration data
  
-There is also support of `mylet.dev.json` file, that have the same schema. All properties in `mylet.json` are overriden with ones from `mylet.dev.json` when in development. Published mylets don't have such file.
+There is also support of `mylet.dev.json` file, that have the same schema. All properties in `mylet.json` are overridden with ones from `mylet.dev.json` when in development. Published mylets don't have such file.
 
 
 ### Reading configuration
@@ -170,7 +170,7 @@ require("./index.css");
 
 ### Script
 
-By default, entry point script module is `views/index.js`. Different script modules are refernced using CommonJS approach:
+By default, entry point script module is `views/index.js`. Different script modules are referenced using CommonJS approach:
 
 ```js
 var a = require('./a');
@@ -264,7 +264,7 @@ Output of a webpack job is a folder with the following files:
 
 ### Overview and limitations
 
-[node.js](https://nodejs.org) is used for mylet back-end. Back-end code is used to perfom lightweigt code depending on a triggering action:
+[node.js](https://nodejs.org) is used for mylet back-end. Back-end code is used to perform lightweight code depending on a triggering action:
 - if controller URL is hit, then controller code handles the request
 - if new record appeared in a user account, then hook code handles that
 
@@ -274,7 +274,7 @@ Back-end code code has limitations:
  
 ### Execution context
 
-Both controller and hook have access to `mylet-context` module, that provides some usefull properties about execution context:
+Both controller and hook have access to `mylet-context` module, that provides some useful properties about execution context:
 
 ```js
 {
@@ -282,7 +282,7 @@ Both controller and hook have access to `mylet-context` module, that provides so
         "name": "",                     // mylet identifier
         "title": "",                    // mylet title
         "keywords": [] || undefined,    // mylet keywords
-        "config": {} || undefined       // configration object
+        "config": {} || undefined       // configuration object
     },
     "myletUrlPathName": "",             // mylet URL
     "myletRepoPath": "",                // path to mylet repo
