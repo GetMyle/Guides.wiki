@@ -8,11 +8,11 @@ __[Get started!](#get-started)__
 - [Mylet files!](#mylet-files)
 
 
-__[Mylet configuration](#mylet-configuration)
+__[Mylet configuration](#mylet-configuration)__
 - [Configuration files](#configuration-files)
 - [Reading configuration](#reading-configuration)
 
-__[Front-end](#front-end)
+__[Front-end](#front-end)__
 - [Overview](#overview-1)
 - [Page](#page)
 - [Style](#style)
@@ -22,7 +22,7 @@ __[Front-end](#front-end)
 - [Managing front-end dependencies](#managing-front-end-dependencies)
 - [Packaging](#packaging)
 
-__[Back-end](#back-end)
+__[Back-end](#back-end)__
 - [Overview and limitations](#overview-and-limitations)
 - [Execution context](#execution-context)
 - [Controller](#controller)
