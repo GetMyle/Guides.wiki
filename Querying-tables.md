@@ -1,10 +1,24 @@
 #### Querying tables ####
 
-Start with the following: `var Query = require("mylet-query");`. This brings a `Query` object that allows to do queries.
+Start with the following: 
 
-Queries always start with the following statement: `new Query("master");`. That means that master table (a table that has all records) is going to be requested to get records from.
+```js
+var Query = require("mylet-query");
+```
 
-Then we have to specify what fields we want to select from `master` table: `new Query("master").select("phrase");`. Available fields to select:
+This brings a `Query` constructor that allows to do queries.
+
+Queries always start with the following statement:
+
+```js
+new Query("table");
+```
+
+where `table` is name of a table being queried.
+
+A table with user record has name `master`. Querying custom tables in `tables` folder is done by specifying table name (name part not including `.table` extension).
+
+In `select` method we specify what fields we want to select from source table: `new Query("master").select("phrase");`. Available fields to select from `master` table:
 
 - `time` - UTC time of when a record was added
 
@@ -72,7 +86,7 @@ Once query is built there is need to execute it. `toArray()` method does it:
 
 #### Joining tables ####
 
-To join tables you have to specify them seprated by comma in `Query` constructor:
+To join tables you have to specify them separated by comma in `Query` constructor:
 
 ```js
 new Query("master", "food")
