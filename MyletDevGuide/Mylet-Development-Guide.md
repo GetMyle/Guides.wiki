@@ -40,7 +40,7 @@ IDE is split into three main parts:
 	- `Build & Run` - builds and opens mylet in new window
 	- `Publish` - builds and publishes current mylet version to market
 	- `View Output` - shows last output from hook or controller during mylet execution during development
-	- `Git (on branch)` - shows [source control](#source-control) options
+	- `Git (on branch)` - shows [source control](#collaboration-and-source-control) options
  - navigation pane on left hand side
  - content pane on right hand side that shows content of an active item in navigation pane and has own toolbar depending on the item:
 	- `Edit` - when in document view mode, switch to document editing mode
@@ -48,7 +48,7 @@ IDE is split into three main parts:
 	- `Delete` - deletes current document or folder
 	- `Done` - when in editing mode, switches back to view mode
 	- `Save` - when in editing mode, saves current document
-	- `Install package` - when viewing [`bower.json`](#managing-client-side-dependencies) or [`package.json`](#managing-server-side-dependencies) is used to install a dependency
+	- `Install package` - when viewing [`bower.json`](#managing-front-end-dependencies) or [`package.json`](#managing-back-end-dependencies) is used to install a dependency
 	- `Add file` - when in folder mode, allows to create empty document or upload another one
 	- `Add folder` - when in folder mode, creates sub-folder
 	
@@ -56,18 +56,18 @@ IDE is split into three main parts:
 ### Mylet files
 
 Let's walk through project files of default mylet template:
- - `controllers/controller.js` - entry point for [mylet controller](#mylet-controller) - nodejs code that is executed when specific mylet URL is requested
- - `controllers/hook.js` - entry point for [mylet hook](#mylet-hook) - nodejs code that is executed when new record appears 
+ - `controllers/controller.js` - entry point for [mylet controller](#controller) - nodejs code that is executed when specific mylet URL is requested
+ - `controllers/hook.js` - entry point for [mylet hook](#hook)  - nodejs code that is executed when new record appears 
  - `tables/table.table` - a JSON file with specific schema that has some table data to be used for [queries](#mylet-tables-and-queries)
  - `views/index.js` - entry point for UI JavaScript
  - `views/index.ejs` - mylet HTML page; currently [EJS](http://www.embeddedjs.com/) templates are used
  - `views/layout.ejs` - layout [EJS](http://www.embeddedjs.com/) template page.
  - `views/index.css` - UI CSS styles
  - `icon.jpg` - mylet icon; see [Mylet configuration](#mylet-configuration) for how to change icon file name
- - `bower.json` - [bower](http://bower.io/) configuration file; see [Managing client side dependencies](#managing-client-side-dependencies)
+ - `bower.json` - [bower](http://bower.io/) configuration file; see [Managing client side dependencies](#managing-front-end-dependencies)
  - `mylet.dev.json` - development only [mylet configuration file]((#mylet-configuration)
  - `mylet.json` - [mylet configuration file](#mylet-configuration)
- - `package.json` - [npm](https://www.npmjs.com/) configuration file; see [Managing server side dependencies](#managing-server-side-dependencies)
+ - `package.json` - [npm](https://www.npmjs.com/) configuration file; see [Managing server side dependencies](#managing-back-end-dependencies)
 
 
 # Mylet configuration
@@ -93,10 +93,10 @@ Mylet configuration is setup via `mylet.json` file. Take a look at it's schema w
 
 Where 
  - `title` - mylet title
- - `keywords` - array of strings that trigger [hook](#mylet-hook) execution
+ - `keywords` - array of strings that trigger [hook](#hook)  execution
  - `icon` - path to mylet icon
- - `controllerJs` - path to a [controller](#mylet-controller) file
- - `hookJs` - path to a [hook](#mylet-hook) file
+ - `controllerJs` - path to a [controller](#controller) file
+ - `hookJs` - path to a [hook](#hook)  file
  - `indexJs` - path to entry point of UI JavaScript
  - `indexCss` - path to UI CSS file
  - `indexView` - path to entry point of HTML
@@ -108,14 +108,14 @@ There is also support of `mylet.dev.json` file, that have the same schema. All p
 
 ### Reading configuration
 
-`config` object can be accessed in [controller](#mylet-controller) or in [hook](#mylet-hook) like this:
+`config` object can be accessed in [controller](#controller) or in [hook](#hook)  like this:
 
 ```js
 var ctx = require("mylet-context");
 var config = ctx.mylet.config;
 ```
 
-`config` object is not accessible from UI. You can use [controller](#mylet-controller) to pass config values to client side.
+`config` object is not accessible from UI. You can use [controller](#controller) to pass config values to client side.
 
 `config` object is read-only, any changes to it from controller/hook are not persisted.
 
@@ -133,9 +133,9 @@ Front-end files by default are put into `views` folder.
 
 By default, starting page is `index.ejs`. This is [EJS](http://www.embeddedjs.com/) template with the following globals available:
 
-- `style` - path to a [built](#mylet-building) CSS bundle
-- `script` - path to a [built](#mylet-building) JS bundle
-- `controllerUrlPathName` - has a path to [controller](#mylet-controller)
+- `style` - path to a [built](#packaging) CSS bundle
+- `script` - path to a [built](#packaging) JS bundle
+- `controllerUrlPathName` - has a path to [controller](#controller)
 - `mylet` - mylet object with the following fields:
  - `title` - mylet title
  - `name` - mylet identifier
@@ -159,7 +159,7 @@ Styles, by default, are defined in `views/index.css` file. Styles can be split i
 @import "~ionicons/css/ionicons.css"; /* a file from bower_components folder */
 ```
 
-Styles are preprocessed and combined into a bundle during [build step](#mylet-building). A path to the bundle is available in page EJS template in `style` global variable.
+Styles are preprocessed and combined into a bundle during [build step](#packaging). A path to the bundle is available in page EJS template in `style` global variable.
 
 __NOTE__: it is required to `require()` starting CSS file somewhere from a JS file in order to build CSS bundle.
 
