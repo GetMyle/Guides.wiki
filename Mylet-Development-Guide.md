@@ -1,0 +1,402 @@
+# Overview
+
+### What is mylet?
+
+Mylet is a custom user app that can be run in context of user's MYLE account in smart-phone and in browser and also perform some lightweight server code.
+
+You can think of a mylet as of a tool that transforms user's data into desired output. Users install mylets throught MYLE market.
+
+
+### What skills are required to develop a mylet?
+
+A mylet consists of front-end and back-end:
+ - front-end is HTML, CSS, JavaScript and anything that can be run in browser
+ - back-end is run by [node.js](https://nodejs.org/)
+
+As it's seen major development time is spent writing JavaScript code.
+
+
+# Get Started!
+
+### Creating first mylet
+
+Creating simple mylet is as easy as couple of clicks:
+ 1. Go to https://cloud.getmyle.com/constructor
+ 2. Click `Create mylet` button
+ 3. Provide title for the mylet and click `Create` button
+ 4. On constructor page click `Build & Run` toolbar button
+ 
+Congratulations you have just created and run your first mylet! Let's take a cloer look at mylet structure.
+
+
+### Development environment
+
+Here is how IDE looks like:
+
+[IDE](ide.png)
+
+IDE is split into three main parts:
+ - main toolbar:
+	- `Build & Run` - builds and opens mylet in new window
+	- `Publish` - builds and publishes current mylet version to market
+	- `View Output` - shows last output from hook or controller during mylet execution during development
+	- `Git (on branch)` - shows [source control](#source-control) options
+ - navigation pane on left hand side
+ - content pane on right hand side that shows content of an active item in navigation pane and has own toolbar depending on the item:
+	- `Edit` - when in document view mode, switch to document editing mode
+	- `Rename` - renames current document or folder name
+	- `Delete` - deletes current document or folder
+	- `Done` - when in editing mode, switches back to view mode
+	- `Save` - when in editing mode, saves current document
+	- `Install package` - when viewing [`bower.json`](#managing-client-side-dependencies) or [`package.json`](#managing-server-side-dependencies) is used to install a dependency
+	- `Add file` - when in folder mode, allows to create empty document or upload another one
+	- `Add folder` - when in folder mode, creates sub-folder
+	
+
+### Mylet files
+
+Let's walk through project files of default mylet template:
+ - `controllers/controller.js` - entry point for [mylet controller](#mylet-controller) - nodejs code that is executed when specific mylet URL is requested
+ - `controllers/hook.js` - entry point for [mylet hook](#mylet-hook) - nodejs code that is executed when new record appears 
+ - `tables/table.table` - a JSON file with specific schema that has some table data to be used for [queries](#mylet-tables-and-queries)
+ - `views/index.js` - entry point for UI JavaScript
+ - `views/index.ejs` - mylet HTML page; currently [EJS](http://www.embeddedjs.com/) templates are used
+ - `views/layout.ejs` - layout [EJS](http://www.embeddedjs.com/) template page.
+ - `views/index.css` - UI CSS styles
+ - `icon.jpg` - mylet icon; see [Mylet configuration](#mylet-configuration) for how to change icon file name
+ - `bower.json` - [bower](http://bower.io/) configuration file; see [Managing client side dependencies](#managing-client-side-dependencies)
+ - `mylet.dev.json` - development only [mylet configuration file]((#mylet-configuration)
+ - `mylet.json` - [mylet configuration file](#mylet-configuration)
+ - `package.json` - [npm](https://www.npmjs.com/) configuration file; see [Managing server side dependencies](#managing-server-side-dependencies)
+
+
+# Mylet configuration
+
+### Configuration files
+
+Mylet configuration is setup via `mylet.json` file. Take a look at it's schema with default values:
+
+```js
+{
+  "title": undefined,
+  "keywords": undefined,
+  "icon": "icon.jpg",
+  "controllerJs": "controllers/controller.js",
+  "hookJs": "controllers/hook.js",
+  "indexJs": "views/index.js",
+  "indexCss": "views/index.css",
+  "indexView": "views/index.ejs",
+  "tableStore": "tables",
+  "config": undefined
+}
+```
+
+Where 
+ - `title` - mylet title
+ - `keywords` - array of strings that trigger [hook](#mylet-hook) execution
+ - `icon` - path to mylet icon
+ - `controllerJs` - path to a [controller](#mylet-controller) file
+ - `hookJs` - path to a [hook](#mylet-hook) file
+ - `indexJs` - path to entry point of UI JavaScript
+ - `indexCss` - path to UI CSS file
+ - `indexView` - path to entry point of HTML
+ - `tableStore` - path to a folder where to look for `*.table` files
+ - `config` - an object representing mylet custom configuration data
+ 
+There is also support of `mylet.dev.json` file, that have the same schema. All properties in `mylet.json` are overriden with ones from `mylet.dev.json` when in development. Published mylets don't have such file.
+
+
+### Reading configuration
+
+`config` object can be accessed in [controller](#mylet-controller) or in [hook](#mylet-hook) like this:
+
+```js
+var ctx = require("mylet-context");
+var config = ctx.mylet.config;
+```
+
+`config` object is not accessible from UI. You can use [controller](#mylet-controller) to pass config values to client side.
+
+`config` object is read-only, any changes to it from controller/hook are not persisted.
+
+
+# Front-end
+
+### Overview
+
+Default mylet template uses [Framework 7](http://www.idangero.us/framework7) as a UI library. It is not a mandatory and can be changed. More templates are coming...
+
+Front-end files by default are put into `views` folder.
+
+
+### Page
+
+By default, starting page is `index.ejs`. This is [EJS](http://www.embeddedjs.com/) template with the following globals available:
+
+- `style` - path to a [built](#mylet-building) CSS bundle
+- `script` - path to a [built](#mylet-building) JS bundle
+- `controllerUrlPathName` - has a path to [controller](#mylet-controller)
+- `mylet` - mylet object with the following fields:
+ - `title` - mylet title
+ - `name` - mylet identifier
+
+__NOTE__: `__mylet_id` is required to be defined on page global JS scope in order to make `mylet-settings` and `mylet-query` modules working properly.
+
+Take a look at `views/layout.ejs` for example of what default layout renders.
+
+
+### Style
+
+Styles, by default, are defined in `views/index.css` file. Styles can be split into several files. They can be combined using `@import` directive:
+
+```css
+@import "file1.css"; /* file local to current one */
+```
+
+[Bower](#managing-front-end-dependencies) is used to manage front-end dependencies. To import a style from `bower_components` folder, use the following approach:
+
+```css
+@import "~ionicons/css/ionicons.css"; /* a file from bower_components folder */
+```
+
+Styles are preprocessed and combined into a bundle during [build step](#mylet-building). A path to the bundle is available in page EJS template in `style` global variable.
+
+__NOTE__: it is required to `require()` starting CSS file somewhere from a JS file in order to build CSS bundle.
+
+```js
+require("./index.css");
+```
+
+
+### Script
+
+By default, entry point script module is `views/index.js`. Different script modules are refernced using CommonJS approach:
+
+```js
+var a = require('./a');
+```
+
+[Bower](#managing-front-end-dependencies) is used to manage front-end dependencies. When referencing a module from `bower_components` folder, you can skip specifying `bower_components` in reference path.
+
+```js
+var m1 = require("m1");				// for well-formed package
+var m2 = require("aFolder/m2");		// for some specific script file in a package
+```
+
+All JS modules that are references from `index.js` are bundled into single file. Reference to this file is available in page EJS template in `script` global variable.
+
+__NOTE__: it is required to `require()` starting CSS file somewhere from a JS file in order to build CSS bundle:
+
+```js
+require("./index.css");
+```
+
+
+### Accessing user settings
+
+User settings can be accessed by means of `mylet-settings` module:
+
+```js
+var settings = require("mylet-settings");
+```
+
+`mylet-settings` module provides the following methods:
+ - get(name, doneFn) - reads a setting with given name from server and calls `doneFn` callback function once the setting is read
+ - set(name, value, doneFn) - stores a setting with name `name` on server with value `value` and calls `doneFn` callback function once the setting is stored
+ 
+Example:
+
+```js
+settings.set("email", "hello@mail.ru");
+
+settings.get("email", function (value) {
+    console.log("email:", value);
+});
+```
+
+
+### Accessing tables
+
+Mylet tables can be accessed for querying by means of `mylet-query` module:
+
+```js
+var Query = require('mylet-query')
+```
+
+Here is example of a query:
+
+```js
+new Query("master")
+    .select("phrase")
+    .where({
+        phrase: { $contains: "water"}
+    })
+    .toArray(function (err, data) {
+        // handle data here
+    });
+```
+
+See [Querying tables](https://github.com/MyleInc/myle-soft/wiki/Querying-tables) for more details on table queries.
+
+
+### Managing front-end dependencies
+
+[Bower](http://bower.io/) is used for client side dependencies.
+
+In order to add a dependency, select `bower.json` file and click `Install package` toolbar button. You have to type package name to be installed. Package name can also have version number and other options applicable to package names in `bower install ` command line utility.
+
+Every time new package is installed all unused packages are pruned.
+
+To remove a package, just switch `bower.js` to edit mode and remove corresponding line.
+
+
+### Packaging
+
+[Webpack](http://webpack.github.io/) is used to preprocess and bundle front-end resources.
+
+Output of a webpack job is a folder with the following files:
+ 1. JS bundle file, that contains all JS and dependencies combined
+ 2. CSS bundle file, that contains all CSS and dependencies combined
+ 3. Any other resources referenced from CSS and JS files
+
+
+# Back-end
+
+### Overview and limitations
+
+[node.js](https://nodejs.org) is used for mylet back-end. Back-end code is used to perfom lightweigt code depending on a triggering action:
+- if controller URL is hit, then controller code handles the request
+- if new record appeared in a user account, then hook code handles that
+
+Back-end code code has limitations:
+ - code execution is limited to 10 seconds
+ - (disk, network, memory limitations?, more to come...)
+ 
+### Execution context
+
+Both controller and hook have access to `mylet-context` module, that provides some usefull properties about execution context:
+
+```json
+{
+    "mylet": {
+        "name": "",                     // mylet identifier
+        "title": "",                    // mylet title
+        "keywords": [] || undefined,    // mylet keywords
+        "config": {} || undefined       // configration object
+    },
+    "myletUrlPathName": "",             // mylet URL
+    "myletRepoPath": "",                // path to mylet repo
+    "req": {} || undefined,             // in case of controller - request object
+    "res": {} || undefined,             // in case of controller - response object
+    "record": {
+        "time": "",                     // in case of hook - record time
+        "phrase": "",                   // in case of hook - record phrase
+        "buffer": Buffer,               // raw audio buffer
+        "longitude": 0,
+        "latitude": 0,
+        "altitude": 0
+    } || undefined
+}
+```
+
+
+### Controller
+
+Controller is a node.js code that handles requests to a specific mylet URL.
+
+The URL can be retrieved on client side from global `__controller_url_path_name`. Example of a request to a controller:
+
+```js
+$.getJSON(window.__controller_url_path_name);
+```
+
+Controller must complete execution by sending response back. Both current [`request`](http://expressjs.com/4x/api.html#req) and [`response`](http://expressjs.com/4x/api.html#res) objects are available through `mylet-context` module.
+
+Here is example of how to read a field from a request and send it back:
+
+```js
+var ctx = require("mylet-context");
+ctx.res.send(ctx.req.body.someField);
+```
+
+
+### Hook
+
+Hook is a node.js code that is executed once new user record appears. Hook is similar to controller, but doesn't have `req` and `res` properties in its execution context, but instead it has `record` property.
+
+Here is example of logging newly appeared record:
+
+```js
+var ctx = require("mylet-context");
+console.log(ctx.record.phrase);
+```
+
+
+### Accessing user settings
+
+`mylet-settings` module can be used to access user settings:
+
+```js
+settings.set("email", "hello@mail.ru")
+    .then(function () {
+        console.log("email setting is saved");
+    });
+
+settings.get("email")
+    .then(function (value) {
+        console.log("received email:", value);
+    });
+```
+
+
+### Managing back-end dependencies
+
+[Npm](https://www.npmjs.com/) dependencies are used for back-end.
+
+In order to add a dependency, select `package.json` file and click `Install package` toolbar button. You have to type package name to be installed. Package name can also have version number and other options applicable to package names in `npm install` command line utility.
+
+Every time new package is installed all unused packages are pruned.
+
+To remove a package, just switch `package.js` to edit mode and remove corresponding line.
+
+__NOTE: Sometimes it happens that `Install package` method doesn't update `package.json` file. In this case you have to provide dependency manually.  
+
+
+# Collaboration and source control
+
+### Overview
+
+Source control is done by means of [Git](http://git-scm.com/).
+
+By clicking on a `Git (on branch)` button you would see some options:
+
+![image](https://cloud.githubusercontent.com/assets/1598710/7418815/07e397ce-ef2e-11e4-9e4a-577fd6f08933.png)
+
+User can see a branch they are currently on as well as remote repo.
+
+
+### Managing branches ####
+
+Clicking on `Manage branches` button user can see the following dialog:
+
+![image](https://cloud.githubusercontent.com/assets/1598710/7418881/85f62032-ef2e-11e4-92cd-326fe99eb1b8.png)
+
+Here user can manage branches.
+
+
+### Using remotes ####
+
+Currently only [BitBucket](https://bitbucket.org/) is supported as remote.
+
+On `Source Control` screen there are options two push and pull:
+ - `Commit and Push` - commits current changes to current branch and pushes them to remote repo. __NOTE: force push is done.__
+ - `Pull and Reset` - pulls changes from remote and __resets__ current branch to remote one. 
+ 
+__NOTE: use these tools with caution because we currently don't support merging capabilities.__ 
+
+
+# Publishing
+
+Once mylet is finished and ready for publishing developers click `Publish` button on main toolbar to send a request to publish the mylet to market.
+
+Once approved, the mylet will be available for users.
