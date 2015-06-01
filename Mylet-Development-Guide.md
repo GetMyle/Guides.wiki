@@ -276,7 +276,7 @@ Back-end code code has limitations:
 
 Both controller and hook have access to `mylet-context` module, that provides some usefull properties about execution context:
 
-```json
+```js
 {
     "mylet": {
         "name": "",                     // mylet identifier
