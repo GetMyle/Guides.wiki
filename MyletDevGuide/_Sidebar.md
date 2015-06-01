@@ -1,5 +1,7 @@
 ###[Overview](#overview)
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#what-is-mylet
+####[What is mylet?](#what-is-mylet)
+[What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
+https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide
 https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#what-skills-are-required-to-develop-a-mylet
 
 https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#get-started
