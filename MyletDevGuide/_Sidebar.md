@@ -2,7 +2,7 @@
 - [What is mylet?](#what-is-mylet)
 - [What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
 
-__[Get started!](#get-started)
+__[Get started!](#get-started)__
 - [Creating first mylet!](#creating-first-mylet)
 - [Development environment!](#development-environment)
 - [Mylet files!](#mylet-files)
