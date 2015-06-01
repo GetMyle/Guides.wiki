@@ -1,13 +1,11 @@
-###[Overview](#overview)
-####[What is mylet?](#what-is-mylet)
+####[Overview](#overview)
+[What is mylet?](#what-is-mylet)
 [What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#what-skills-are-required-to-develop-a-mylet
 
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#get-started
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#creating-first-mylet
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#development-environment
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#mylet-files
+####[Get started!](#get-started)
+[Get started!](#creating-first-mylet)
+[Get started!](#development-environment)
+[Get started!](#mylet-files)
 
 https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#mylet-configuration
 https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#configuration-files
