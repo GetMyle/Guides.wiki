@@ -236,7 +236,7 @@ new Query("master")
     });
 ```
 
-See [Querying tables](https://github.com/MyleInc/myle-soft/wiki/Querying-tables) for more details on table queries.
+See [Querying tables](https://github.com/GetMyle/Guides/wiki/Querying-tables) for more details on table queries.
 
 
 ### Managing front-end dependencies
