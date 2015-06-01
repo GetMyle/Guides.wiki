@@ -16,7 +16,7 @@ new Query("table");
 
 where `table` is name of a table being queried.
 
-A table with user record has name `master`. Querying custom tables in `tables` folder is done by specifying table name (name part not including `.table` extension).
+A table with user records has name `master`. Querying custom tables in `tables` folder is done by specifying table name (name part not including `.table` extension).
 
 In `select` method we specify what fields we want to select from source table: `new Query("master").select("phrase");`. Available fields to select from `master` table:
 
