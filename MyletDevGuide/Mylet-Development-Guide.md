@@ -33,7 +33,7 @@ Congratulations you have just created and run your first mylet! Let's take a clo
 
 Here is how IDE looks like:
 
-[IDE](ide.png)
+![myletprojectstructure](https://cloud.githubusercontent.com/assets/1598710/7922959/ea179648-086c-11e5-961d-1589553fc78f.png)
 
 IDE is split into three main parts:
  - main toolbar:
