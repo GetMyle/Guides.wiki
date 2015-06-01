@@ -7,31 +7,32 @@ __[Get started!](#get-started)__
 - [Development environment!](#development-environment)
 - [Mylet files!](#mylet-files)
 
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#mylet-configuration
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#configuration-files
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#reading-configuration
 
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#front-end
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#overview-1
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#page
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#style
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#script
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#accessing-user-settings
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#accessing-tables
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#managing-front-end-dependencies
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#packaging
+__[Mylet configuration](#mylet-configuration)
+- [Configuration files](#configuration-files)
+- [Reading configuration](#reading-configuration)
 
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#back-end
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#overview-and-limitations
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#execution-context
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#controller
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#hook
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#accessing-user-settings-1
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#managing-back-end-dependencies
+__[Front-end](#front-end)
+- [Overview](#overview-1)
+- [Page](#page)
+- [Style](#style)
+- [Script](#script)
+- [Accessing user settings](#accessing-user-settings)
+- [Accessing tables](#accessing-tables)
+- [Managing front-end dependencies](#managing-front-end-dependencies)
+- [Packaging](#packaging)
 
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#collaboration-and-source-control
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#overview-2
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#managing-branches
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#using-remotes
+__[Back-end](#back-end)
+- [Overview and limitations](#overview-and-limitations)
+- [Execution context](#execution-context)
+- [Controller](#controller)
+- [Hook](#hook)
+- [Accessing user settings](#accessing-user-settings-1)
+- [Managing back-end dependencies](#managing-back-end-dependencies)
 
-https://github.com/GetMyle/Guides/wiki/Mylet-Development-Guide#publishing
+__[Collaboration and source control](#collaboration-and-source-control)__
+- [Overview](#overview-2)
+- [Managing branches](#managing-branches)
+- [Using remotes](#using-remotes)
+
+__[Publishing](#publishing)__
