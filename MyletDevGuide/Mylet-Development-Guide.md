@@ -292,9 +292,11 @@ Both controller and hook have access to `mylet-context` module, that provides so
         "time": "",                     // in case of hook - record time
         "phrase": "",                   // in case of hook - record phrase
         "buffer": Buffer,               // raw audio buffer
-        "longitude": 0,
-        "latitude": 0,
-        "altitude": 0
+        "location": {
+            "longitude": 0,
+            "latitude": 0,
+            "altitude": 0
+        }
     } || undefined
 }
 ```
