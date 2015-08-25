@@ -290,6 +290,7 @@ Both controller and hook have access to `mylet-context` module, that provides so
     "res": {} || undefined,             // in case of controller - response object
     "record": {
         "time": "",                     // in case of hook - record time
+        "timezoneOffset": 0,            // in case of hook - timezone offset (values on west are negative) 
         "phrase": "",                   // in case of hook - record phrase
         "buffer": Buffer,               // raw audio buffer
         "location": {
