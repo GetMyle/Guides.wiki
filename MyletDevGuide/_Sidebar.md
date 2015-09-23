@@ -24,10 +24,10 @@ __[Front-end](#front-end)__
 
 __[Back-end](#back-end)__
 - [Overview and limitations](#overview-and-limitations)
-- [Execution context](#execution-context)
 - [Controller](#controller)
 - [Hook](#hook)
 - [Accessing user settings](#accessing-user-settings-1)
+- [Accessing tables](#accessing-tables)
 - [Managing back-end dependencies](#managing-back-end-dependencies)
 
 __[Collaboration and source control](#collaboration-and-source-control)__
