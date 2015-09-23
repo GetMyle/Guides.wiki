@@ -220,18 +220,18 @@ settings.get("email", function (value) {
 Mylet tables can be accessed for querying by means of `mylet-query` module:
 
 ```js
-var Query = require('mylet-query')
+var query = require('mylet-query')
 ```
 
 Here is example of a query:
 
 ```js
-new Query("master")
+query("master")
     .select("phrase")
     .where({
         phrase: { $contains: "water"}
     })
-    .toArray(function (err, data) {
+    .then(function (data) {
         // handle data here
     });
 ```
@@ -313,25 +313,43 @@ The URL can be retrieved on client side from global `__controller_url_path_name`
 $.getJSON(window.__controller_url_path_name);
 ```
 
-Controller must complete execution by sending response back. Both current [`request`](http://expressjs.com/4x/api.html#req) and [`response`](http://expressjs.com/4x/api.html#res) objects are available through `mylet-context` module.
-
-Here is example of how to read a field from a request and send it back:
+Here is example of a simple controller:
 
 ```js
-var ctx = require("mylet-context");
-ctx.res.send(ctx.req.body.someField);
+module.exports = function (req, res, mylet) {
+    res.end();
+};
 ```
+
+Where:
+ - `req` is http://expressjs.com/4x/api.html#req
+ - `res` is http://expressjs.com/4x/api.html#res
+ - `mylet is 
+
+ ```json
+ {
+    "name": "",                     // mylet identifier
+    "title": "",                    // mylet title
+    "keywords": [] || undefined,    // mylet keywords
+    "config": {} || undefined       // configuration object
+    "url": "",                      // mylet URL
+    "dir": ""                       // mylet dir
+ }
+ ```
+ 
+Controller must complete execution by sending response back.
 
 
 ### Hook
 
-Hook is a node.js code that is executed once new user record appears. Hook is similar to controller, but doesn't have `req` and `res` properties in its execution context, but instead it has `record` property.
+Hook is a nodejs code that is executed once new user record appears. Hook is similar to controller, but doesn't have `req` and `res` parameters in its execution context, but instead it has `record` parameter.
 
-Here is example of logging newly appeared record:
+Here is example of logging of newly appeared record:
 
 ```js
-var ctx = require("mylet-context");
-console.log(ctx.record.phrase);
+module.exports = function (record, mylet) {
+    console.log(record);
+};
 ```
 
 
