@@ -288,17 +288,7 @@ Both controller and hook have access to `mylet-context` module, that provides so
     "myletRepoPath": "",                // path to mylet repo
     "req": {} || undefined,             // in case of controller - request object
     "res": {} || undefined,             // in case of controller - response object
-    "record": {
-        "time": "",                     // in case of hook - record time
-        "timezoneOffset": 0,            // in case of hook - timezone offset (values on west are negative) 
-        "phrase": "",                   // in case of hook - record phrase
-        "buffer": Buffer,               // raw audio buffer
-        "location": {
-            "longitude": 0,
-            "latitude": 0,
-            "altitude": 0
-        }
-    } || undefined
+    
 }
 ```
 
@@ -324,7 +314,7 @@ module.exports = function (req, res, mylet) {
 Where:
  - `req` is http://expressjs.com/4x/api.html#req
  - `res` is http://expressjs.com/4x/api.html#res
- - `mylet is 
+ - `mylet` is 
 
  ```json
  {
@@ -352,7 +342,36 @@ module.exports = function (record, mylet) {
 };
 ```
 
+Where:
+ - `record` is
+ 
+  ```json
+  {
+       "time": "",                     // in case of hook - record time
+       "timezoneOffset": 0,            // in case of hook - timezone offset (values on west are negative) 
+       "phrase": "",                   // in case of hook - record phrase
+       "buffer": Buffer,               // raw audio buffer
+       "location": {
+           "longitude": 0,
+           "latitude": 0,
+           "altitude": 0
+       }
+  }
+  ```
+  
+ - `mylet` is 
 
+ ```json
+ {
+    "name": "",                     // mylet identifier
+    "title": "",                    // mylet title
+    "keywords": [] || undefined,    // mylet keywords
+    "config": {} || undefined       // configuration object
+    "url": "",                      // mylet URL
+    "dir": ""                       // mylet dir
+ }
+ ```
+ 
 ### Accessing user settings
 
 `mylet-settings` module can be used to access user settings:
@@ -368,6 +387,11 @@ settings.get("email")
         console.log("received email:", value);
     });
 ```
+
+
+### Accessing tables
+
+Mylet tables can be accessed the same way as in [front-end code](#accessing-tables) - through `mylet-query` module.
 
 
 ### Managing back-end dependencies
