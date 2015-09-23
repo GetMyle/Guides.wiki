@@ -301,7 +301,7 @@ Where:
     "name": "",                     // mylet identifier
     "title": "",                    // mylet title
     "keywords": [] || undefined,    // mylet keywords
-    "config": {} || undefined       // configuration object
+    "config": {} || undefined,      // configuration object
     "url": "",                      // mylet URL
     "dir": ""                       // mylet dir
  }
