@@ -271,26 +271,6 @@ Output of a webpack job is a folder with the following files:
 Back-end code code has limitations:
  - code execution is limited to 10 seconds
  - (disk, network, memory limitations?, more to come...)
- 
-### Execution context
-
-Both controller and hook have access to `mylet-context` module, that provides some useful properties about execution context:
-
-```js
-{
-    "mylet": {
-        "name": "",                     // mylet identifier
-        "title": "",                    // mylet title
-        "keywords": [] || undefined,    // mylet keywords
-        "config": {} || undefined       // configuration object
-    },
-    "myletUrlPathName": "",             // mylet URL
-    "myletRepoPath": "",                // path to mylet repo
-    "req": {} || undefined,             // in case of controller - request object
-    "res": {} || undefined,             // in case of controller - response object
-    
-}
-```
 
 
 ### Controller
