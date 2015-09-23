@@ -347,10 +347,10 @@ Where:
  
   ```json
   {
-       "time": "",                     // in case of hook - record time
-       "timezoneOffset": 0,            // in case of hook - timezone offset (values on west are negative) 
-       "phrase": "",                   // in case of hook - record phrase
-       "buffer": Buffer,               // raw audio buffer
+       "time": "",             // in case of hook - record time
+       "timezoneOffset": 0,    // in case of hook - timezone offset (values on west are negative) 
+       "phrase": "",           // in case of hook - record phrase
+       "buffer": Buffer,       // raw audio buffer
        "location": {
            "longitude": 0,
            "latitude": 0,
@@ -366,7 +366,7 @@ Where:
     "name": "",                     // mylet identifier
     "title": "",                    // mylet title
     "keywords": [] || undefined,    // mylet keywords
-    "config": {} || undefined       // configuration object
+    "config": {} || undefined,      // configuration object
     "url": "",                      // mylet URL
     "dir": ""                       // mylet dir
  }
