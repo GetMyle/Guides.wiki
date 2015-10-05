@@ -9,7 +9,8 @@ Here at Myle we follow GitHub Flow:
 * Commit locally and rebase your branch to master regularly. Push your branch to the server often - so we all know what’s being worked on
 * When you need feedback or help, or you think the branch is ready for merging, open a [pull request](http://help.github.com/send-pull-requests/)
 * Provide descriptive explanation about what changes are addressed in this pull request and also provide URL to issue that's being addressed
-  __NOTE: Issue reference is needed to track what the pull request addresses. Check out also [simple way](https://github.com/tiimgreen/github-cheat-sheet#closing-issues-via-commit-messages) of closing issues when corresponding PR's is being closing.__
+  
+ __NOTE: Issue reference is needed to track what the pull request addresses. Check out also [simple way](https://github.com/tiimgreen/github-cheat-sheet#closing-issues-via-commit-messages) of closing issues when corresponding PR's is being merged.__
 * After someone else has reviewed and signed off on the feature, you have to rebase the branch to master, then merge it into master
 * Once it is merged and pushed to ‘master’, you can deploy
 
