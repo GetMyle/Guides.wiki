@@ -33,7 +33,7 @@ Congratulations you have just created and run your first mylet! Let's take a clo
 
 Here is how IDE looks like:
 
-![myletprojectstructure](myletprojectstructure)
+![](https://github.com/GetMyle/Guides/wiki/blob/master/Mylet-Development-Guide/myletprojectstructure.png)
 
 IDE is split into three main parts:
  - main toolbar:
