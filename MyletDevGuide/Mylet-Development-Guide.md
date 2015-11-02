@@ -293,7 +293,7 @@ Where:
 
  - `mylet` is
 
- ```json
+ ```js
  {
     "name": "",                     // mylet identifier
     "title": "",                    // mylet title
