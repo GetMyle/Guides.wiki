@@ -404,10 +404,10 @@ Database queries allows to add, remove, rename and update database sets.
 
 All database queries are done throught first argument of `up()` migration script. Here are available methods:
 
-- `addSet(name)` - adds a set, result object allows to query the set (see [Mylet Set Queries](#queries))
-- `renameSet(oldName, newName)` - renames a set, result object allows to query the set (see [Mylet Set Queries](#queries))
+- `addSet(name)` - adds a set, result object allows to query the set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
+- `renameSet(oldName, newName)` - renames a set, result object allows to query the set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
 - `removeSet(name)` - removes a set
-- `query(name)` - queries a set (see [Mylet Set Queries](#queries))
+- `query(name)` - queries a set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
 - `import` - imports JS object with the following schema:
 
   ```json
@@ -438,7 +438,7 @@ Note in a migration script there are also two more ways to initiate a query:
 1. using `db.query('setname')`
 2. using a set reference, `db.addSet('setname')`, for example, returns one
 
-See [Mylet Set Queries](#queries) for more information.
+See [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries) for more information.
 
 
 # Collaboration and source control

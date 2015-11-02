@@ -1,6 +1,6 @@
-#### Querying tables ####
+#### Mylet Set Queries ####
 
-Start with the following: 
+Start with the following:
 
 ```js
 var Query = require("mylet-query");
@@ -81,7 +81,7 @@ Once query is built there is need to execute it. `toArray()` method does it:
 
 - `err` - error object in case of an error
 
-- `data` - result-set with `fields` and `rows` properties 
+- `data` - result-set with `fields` and `rows` properties
 
 
 #### Joining tables ####
@@ -97,7 +97,7 @@ Fields to select have to be specified with table name prefix to avoid conflicts:
 ```js
 new Query("master", "food")
     .select("master.time", "food.calories")
-``` 
+```
 
 Join criteria is specified in `where` part:
 
