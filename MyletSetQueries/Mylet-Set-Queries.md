@@ -16,7 +16,7 @@ There are three places where they can be used:
 In controller and hook set queries can be initiated through `mylet-query` module:
 
 ```js
-var query = require("mylet-query");
+var query = require('mylet-query');
 query('history')
     .then(docs => /* here docs is an array of documents in history set */...)
 ```
@@ -102,27 +102,27 @@ The interface is accessed by `db.addSet()` and `db.renameSet()` in migrations.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`all(criteria)`|[FinalQueryBuilder]()|boolean|Determines whether all the documents of a sequence satisfy `criteria`
-`any()`|[FinalQueryBuilder]()|boolean|Determines whether a sequence contains any elements
-`any(criteria)`|[FinalQueryBuilder]()|boolean|Determines whether any element of a sequence satisfies `criteria`
-`count()`|[FinalQueryBuilder]()|number|Returns the number of elements in a sequence
-`count(criteria)`|[FinalQueryBuilder]()|number|Returns the number of elements in the specified sequence that satisfies `criteria`
-`delete()`|[UpdateQueryBuilder]()|number|Deletes all documents in a sequence
-`delete(criteria)`|[UpdateQueryBuilder]()|number|Filters a sequence of document based on `criteria` and deletes all documents in result-set
-`first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
-`first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
-`insert(array)`|[FinalQueryBuilder]()|number|Inserts `array` of documents into a set
-`insert(doc)`|[FinalQueryBuilder]()|number|Inserts `doc` into a set
-`last()`|[FinalQueryBuilder]()|object|Returns the last element in a sequence
-`last(criteria)`|[FinalQueryBuilder]()|object|Returns the last element of a sequence that satisfies specified `criteria`
-`orderBy(prop1, ...)`|[SelectQueryBuilder]()|array|Sorts a sequence of documents. See [OrderBy]() for more details
-`select(prop1, ...)`|[SelectQueryBuilder]()|array|Returns documents that contain only specified properties
-`single()`|[FinalQueryBuilder]()|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
-`single(criteria)`|[FinalQueryBuilder]()|object|Returns the only element of a sequence that satisfies specified `criteria`, or a default value if the sequence is empty or contains more than one element
-`skip(num)`|[SelectSkipQueryBuilder]()|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
-`take(num)`|[SelectTakeQueryBuilder]()|array|Returns a specified number of contiguous documents from the start of a sequence
-`update(doc)`|[UpdateQueryBuilder]()|number|Replaces all documents in a sequence with `doc`
-`where(criteria)`|[QueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`all(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|boolean|Determines whether all the documents of a sequence satisfy [`criteria`](#filter-criteria)
+`any()`|[FinalQueryBuilder](#finalquerybuilder-interface)|boolean|Determines whether a sequence contains any elements
+`any(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|boolean|Determines whether any element of a sequence satisfies [`criteria`](#filter-criteria)
+`count()`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Returns the number of elements in a sequence
+`count(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Returns the number of elements in the specified sequence that satisfies [`criteria`](#filter-criteria)
+`delete()`|[UpdateQueryBuilder](#updatequerybuilder-interface)|number|Deletes all documents in a sequence
+`delete(criteria)`|[UpdateQueryBuilder](#updatequerybuilder-interface)|number|Filters a sequence of document based on [`criteria`](#filter-criteria) and deletes all documents in resultset
+`first()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence
+`first(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`insert(array)`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Inserts `array` of documents into a set
+`insert(doc)`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Inserts `doc` into a set
+`last()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element in a sequence
+`last(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`orderBy(prop1, ...)`|[SelectQueryBuilder](#selectquerybuilder-interface)|array|Sorts a sequence of documents. See [orderBy() parameters](#orderby-parameters)
+`select(prop1, ...)`|[SelectQueryBuilder](#selectquerybuilder-interface)|array|Returns documents that contain only specified properties
+`single()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
+`single(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence that satisfies specified [`criteria`](#filter-criteria), or a default value if the sequence is empty or contains more than one element
+`skip(num)`|[SelectSkipQueryBuilder](#selectskipquerybuilder-interface)|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
+`take(num)`|[SelectTakeQueryBuilder](#selecttakequerybuilder-interface)|array|Returns a specified number of contiguous documents from the start of a sequence
+`update(doc)`|[UpdateQueryBuilder](#updatequerybuilder-interface)|number|Replaces all documents in a sequence with `doc`
+`where(criteria)`|[QueryBuilder](#querybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### QueryBuilder interface
@@ -131,27 +131,27 @@ The interface is returned by `query()`, `where()` and `db.query()`.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`all(criteria)`|[FinalQueryBuilder]()|boolean|Determines whether all the documents of a sequence satisfy `criteria`
-`any()`|[FinalQueryBuilder]()|boolean|Determines whether a sequence contains any elements
-`any(criteria)`|[FinalQueryBuilder]()|boolean|Determines whether any element of a sequence satisfies `criteria`
-`count()`|[FinalQueryBuilder]()|number|Returns the number of elements in a sequence
-`count(criteria)`|[FinalQueryBuilder]()|number|Returns the number of elements in the specified sequence that satisfies `criteria`
-`delete()`|[UpdateQueryBuilder]()|number|Deletes all documents in a sequence
-`delete(criteria)`|[UpdateQueryBuilder]()|number|Filters a sequence of document based on `criteria` and deletes all documents in result-set
-`first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
-`first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
-`insert(array)`|[FinalQueryBuilder]()|number|Inserts `array` of documents into a set
-`insert(doc)`|[FinalQueryBuilder]()|number|Inserts `doc` into a set
-`last()`|[FinalQueryBuilder]()|object|Returns the last element in a sequence
-`last(criteria)`|[FinalQueryBuilder]()|object|Returns the last element of a sequence that satisfies specified `criteria`
-`orderBy(prop1, ...)`|[SelectQueryBuilder]()|array|Sorts a sequence of documents. See [OrderBy]() for more details
-`select(prop1, ...)`|[SelectQueryBuilder]()|array|Returns documents that contain only specified properties
-`single()`|[FinalQueryBuilder]()|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
-`single(criteria)`|[FinalQueryBuilder]()|object|Returns the only element of a sequence that satisfies specified `criteria`, or a default value if the sequence is empty or contains more than one element
-`skip(num)`|[SelectSkipQueryBuilder]()|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
-`take(num)`|[SelectTakeQueryBuilder]()|array|Returns a specified number of contiguous documents from the start of a sequence
-`update(doc)`|[UpdateQueryBuilder]()|number|Replaces all documents in a sequence with `doc`
-`where(criteria)`|[QueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`all(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|boolean|Determines whether all the documents of a sequence satisfy [`criteria`](#filter-criteria)
+`any()`|[FinalQueryBuilder](#finalquerybuilder-interface)|boolean|Determines whether a sequence contains any elements
+`any(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|boolean|Determines whether any element of a sequence satisfies [`criteria`](#filter-criteria)
+`count()`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Returns the number of elements in a sequence
+`count(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Returns the number of elements in the specified sequence that satisfies [`criteria`](#filter-criteria)
+`delete()`|[UpdateQueryBuilder](#updatequerybuilder-interface)|number|Deletes all documents in a sequence
+`delete(criteria)`|[UpdateQueryBuilder](#updatequerybuilder-interface)|number|Filters a sequence of document based on [`criteria`](#filter-criteria) and deletes all documents in resultset
+`first()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence
+`first(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`insert(array)`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Inserts `array` of documents into a set
+`insert(doc)`|[FinalQueryBuilder](#finalquerybuilder-interface)|number|Inserts `doc` into a set
+`last()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element in a sequence
+`last(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`orderBy(prop1, ...)`|[SelectQueryBuilder](#selectquerybuilder-interface)|array|Sorts a sequence of documents. See [orderBy() parameters](#orderby-parameters) for more details
+`select(prop1, ...)`|[SelectQueryBuilder](#selectquerybuilder-interface)|array|Returns documents that contain only specified properties
+`single()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
+`single(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence that satisfies specified [`criteria`](#filter-criteria), or a default value if the sequence is empty or contains more than one element
+`skip(num)`|[SelectSkipQueryBuilder](#selectskipquerybuilder-interface)|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
+`take(num)`|[SelectTakeQueryBuilder](#selecttakequerybuilder-interface)|array|Returns a specified number of contiguous documents from the start of a sequence
+`update(doc)`|[UpdateQueryBuilder](#updatequerybuilder-interface)|number|Replaces all documents in a sequence with `doc`
+`where(criteria)`|[QueryBuilder](#querybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### SelectQueryBuilder interface
@@ -160,17 +160,17 @@ The interface is returned by `orderBy()` and `select()` methods.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
-`first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
-`last()`|[FinalQueryBuilder]()|object|Returns the last element in a sequence
-`last(criteria)`|[FinalQueryBuilder]()|object|Returns the last element of a sequence that satisfies specified `criteria`
-`orderBy(prop1, ...)`|[SelectQueryBuilder]()|array|Sorts a sequence of documents. See [OrderBy]() for more details
-`select(prop1, ...)`|[SelectQueryBuilder]()|array|Returns documents that contain only specified properties
-`single()`|[FinalQueryBuilder]()|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
-`single(criteria)`|[FinalQueryBuilder]()|object|Returns the only element of a sequence that satisfies specified `criteria`, or a default value if the sequence is empty or contains more than one element
-`skip(num)`|[SelectSkipQueryBuilder]()|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
-`take(num)`|[SelectTakeQueryBuilder]()|array|Returns a specified number of contiguous documents from the start of a sequence
-`where(criteria)`|[QueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`first()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence
+`first(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`last()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element in a sequence
+`last(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`orderBy(prop1, ...)`|[SelectQueryBuilder](#selectquerybuilder-interface)|array|Sorts a sequence of documents. See [orderBy() parameters](#orderby-parameters) for more details
+`select(prop1, ...)`|[SelectQueryBuilder](#selectquerybuilder-interface)|array|Returns documents that contain only specified properties
+`single()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
+`single(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence that satisfies specified [`criteria`](#filter-criteria), or a default value if the sequence is empty or contains more than one element
+`skip(num)`|[SelectSkipQueryBuilder](#selectskipquerybuilder-interface)|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
+`take(num)`|[SelectTakeQueryBuilder](#selecttakequerybuilder-interface)|array|Returns a specified number of contiguous documents from the start of a sequence
+`where(criteria)`|[QueryBuilder](#querybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### SelectTakeQueryBuilder interface
@@ -179,16 +179,16 @@ The interface is returned by `take()` method.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
-`first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
-`last()`|[FinalQueryBuilder]()|object|Returns the last element in a sequence
-`last(criteria)`|[FinalQueryBuilder]()|object|Returns the last element of a sequence that satisfies specified `criteria`
-`orderBy(prop1, ...)`|[SelectTakeQueryBuilder]()|array|Sorts a sequence of documents. See [OrderBy]() for more details
-`select(prop1, ...)`|[SelectTakeQueryBuilder]()|array|Returns documents that contain only specified properties
-`single()`|[FinalQueryBuilder]()|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
-`single(criteria)`|[FinalQueryBuilder]()|object|Returns the only element of a sequence that satisfies specified `criteria`, or a default value if the sequence is empty or contains more than one element
-`skip(num)`|[SelectTakeSkipQueryBuilder]()|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
-`where(criteria)`|[SelectTakeQueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`first()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence
+`first(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`last()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element in a sequence
+`last(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`orderBy(prop1, ...)`|[SelectTakeQueryBuilder](#selecttakequerybuilder-interface)|array|Sorts a sequence of documents. See [orderBy() parameters](#orderby-parameters) for more details
+`select(prop1, ...)`|[SelectTakeQueryBuilder](#selecttakequerybuilder-interface)|array|Returns documents that contain only specified properties
+`single()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
+`single(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence that satisfies specified [`criteria`](#filter-criteria), or a default value if the sequence is empty or contains more than one element
+`skip(num)`|[SelectTakeSkipQueryBuilder](#selecttakeskipquerybuilder-interface)|array|Bypasses a specified number of documents in a sequence and then returns the remaining documents
+`where(criteria)`|[SelectTakeQueryBuilder](#selecttakequerybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### SelectSkipQueryBuilder interface
@@ -197,16 +197,16 @@ The interface is returned by `skip()` method.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
-`first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
-`last()`|[FinalQueryBuilder]()|object|Returns the last element in a sequence
-`last(criteria)`|[FinalQueryBuilder]()|object|Returns the last element of a sequence that satisfies specified `criteria`
-`orderBy(prop1, ...)`|[SelectSkipQueryBuilder]()|array|Sorts a sequence of documents. See [OrderBy]() for more details
-`select(prop1, ...)`|[SelectSkipQueryBuilder]()|array|Returns documents that contain only specified properties
-`single()`|[FinalQueryBuilder]()|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
-`single(criteria)`|[FinalQueryBuilder]()|object|Returns the only element of a sequence that satisfies specified `criteria`, or a default value if the sequence is empty or contains more than one element
-`take(num)`|[SelectTakeSkipQueryBuilder]()|array|Returns a specified number of contiguous documents from the start of a sequence
-`where(criteria)`|[SelectSkipQueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`first()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence
+`first(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`last()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element in a sequence
+`last(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`orderBy(prop1, ...)`|[SelectSkipQueryBuilder](#selectskipquerybuilder-interface)|array|Sorts a sequence of documents. See [orderBy() parameters](#orderby-parameters) for more details
+`select(prop1, ...)`|[SelectSkipQueryBuilder](#selectskipquerybuilder-interface)|array|Returns documents that contain only specified properties
+`single()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
+`single(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence that satisfies specified [`criteria`](#filter-criteria), or a default value if the sequence is empty or contains more than one element
+`take(num)`|[SelectTakeSkipQueryBuilder](#selecttakeskipquerybuilder-interface)|array|Returns a specified number of contiguous documents from the start of a sequence
+`where(criteria)`|[SelectSkipQueryBuilder](#selectskipquerybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### SelectTakeSkipQueryBuilder interface
@@ -215,15 +215,15 @@ The interface is returned by `skip().take()` or by `take().skip()` methods.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
-`first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
-`last()`|[FinalQueryBuilder]()|object|Returns the last element in a sequence
-`last(criteria)`|[FinalQueryBuilder]()|object|Returns the last element of a sequence that satisfies specified `criteria`
-`orderBy(prop1, ...)`|[SelectTakeSkipQueryBuilder]()|array|Sorts a sequence of documents. See [OrderBy]() for more details
-`select(prop1, ...)`|[SelectTakeSkipQueryBuilder]()|array|Returns documents that contain only specified properties
-`single()`|[FinalQueryBuilder]()|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
-`single(criteria)`|[FinalQueryBuilder]()|object|Returns the only element of a sequence that satisfies specified `criteria`, or a default value if the sequence is empty or contains more than one element
-`where(criteria)`|[SelectTakeSkipQueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`first()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence
+`first(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the first element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`last()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element in a sequence
+`last(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the last element of a sequence that satisfies specified [`criteria`](#filter-criteria)
+`orderBy(prop1, ...)`|[SelectTakeSkipQueryBuilder](#selecttakeskipquerybuilder-interface)|array|Sorts a sequence of documents. See [orderBy() parameters](#orderby-parameters) for more details
+`select(prop1, ...)`|[SelectTakeSkipQueryBuilder](#selecttakeskipquerybuilder-interface)|array|Returns documents that contain only specified properties
+`single()`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence, or a default value if the sequence is empty or contains more than one element
+`single(criteria)`|[FinalQueryBuilder](#finalquerybuilder-interface)|object|Returns the only element of a sequence that satisfies specified [`criteria`](#filter-criteria), or a default value if the sequence is empty or contains more than one element
+`where(criteria)`|[SelectTakeSkipQueryBuilder](#selecttakeskipquerybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### UpdateQueryBuilder interface
@@ -232,7 +232,7 @@ The interface is returned by `update()` method.
 
 Method|Returned interface|Promise value|Description
 ---|---|---|---
-`where(criteria)`|[UpdateQueryBuilder]()|array|Filters a sequence of document based on `criteria`
+`where(criteria)`|[UpdateQueryBuilder](#updatequerybuilder-interface)|array|Filters a sequence of document based on [`criteria`](#filter-criteria)
 
 
 ### FinalQueryBuilder interface
@@ -255,13 +255,13 @@ Master set has the following schema:
 - `altitude`
 
 
-# Criteria objects
+# Filter criteria
 
 To specify equality condition, use the criteria `{ <field>: <value> }` to select all documents that contain the <field> with the specified <value>.
 
 A criteria can use the property operators to specify conditions. For example, `{ a: { $ne: 1 } }` selects all documents where property `a` not equal to `1`.
 
-A compound criteria can specify conditions for more than one field in a document. Implicitly, a logical AND conjunction connects the clauses of a compound criteria so that the query selects the documents that match all the conditions. For example, `{ a: 1, b: 2 }` selects all documents where `a` equals to `1` __and__ `b` equals to `1`.
+A compound criteria can specify conditions for more than one field in a document. Implicitly, a logical AND conjunction connects the clauses of a compound criteria so that the query selects the documents that match all the conditions. For example, `{ a: 1, b: 2 }` selects all documents where `a` equals to `1` __and__ `b` equals to `2`.
 
 Using the `$and`, `$or` and `$not` group operator, you can explicitly specify a compound criteria. For example, `{ $or: [{ a: 1 }, { a: 2 }] }` selects all documents where property `a` equals to `1` or `2`.
 
