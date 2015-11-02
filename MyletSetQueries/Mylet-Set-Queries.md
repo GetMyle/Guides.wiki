@@ -21,7 +21,7 @@ query('history')
     .then(docs => /* here docs is an array of documents in history set */...)
 ```
 
-In example above a query to `history` set is performed. The resultset of the query is accessed in `then()` callback.
+In example above a query to `history` set is performed. The result-set of the query is accessed in `then()` callback.
 
 
 ### How to start with a set query in a migration script?
@@ -41,7 +41,7 @@ In migrations set queries are accessed through entry point's first argument:
 
  ```js
  db.addSet('history')
-     .insert({ id: 1, val: 'moved to Calgary')
+     .insert({ id: 1, val: 'moved to Calgary' })
      .then(() => /* here history set already contains inserted document */...)
  ```
 
@@ -56,7 +56,7 @@ Each query is build using query builder interfaces described below. Here is exam
 
 ```js
 query('history')
-   .where({ id: { $gt: 4 })
+   .where({ id: { $gt: 4 } })
    .take(2)
    .then(docs => ...)
 ```
@@ -92,8 +92,8 @@ Each builder has the following promise methods:
 
 Method|Returned interface|Description
 ---|---|---
-`then(onFulfilled, onRejected)`|[Promise](http://bluebirdjs.com/docs/api/new-promise.html)|Evaluates built query and executes given callback once resultset is ready
-`catch(onRejected)`|[Promise](http://bluebirdjs.com/docs/api/new-promise.html)|Evaluates built query and executes given callback when an error happend
+`then(onFulfilled, onRejected)`|[Promise](http://bluebirdjs.com/docs/api/new-promise.html)|Evaluates built query and executes given callback once result-set is ready
+`catch(onRejected)`|[Promise](http://bluebirdjs.com/docs/api/new-promise.html)|Evaluates built query and executes given callback when an error happened
 
 
 ### SetBuilder interface
@@ -108,7 +108,7 @@ Method|Returned interface|Promise value|Description
 `count()`|[FinalQueryBuilder]()|number|Returns the number of elements in a sequence
 `count(criteria)`|[FinalQueryBuilder]()|number|Returns the number of elements in the specified sequence that satisfies `criteria`
 `delete()`|[UpdateQueryBuilder]()|number|Deletes all documents in a sequence
-`delete(criteria)`|[UpdateQueryBuilder]()|number|Filters a sequence of document based on `criteria` and deletes all documents in resultset
+`delete(criteria)`|[UpdateQueryBuilder]()|number|Filters a sequence of document based on `criteria` and deletes all documents in result-set
 `first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
 `first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
 `insert(array)`|[FinalQueryBuilder]()|number|Inserts `array` of documents into a set
@@ -137,7 +137,7 @@ Method|Returned interface|Promise value|Description
 `count()`|[FinalQueryBuilder]()|number|Returns the number of elements in a sequence
 `count(criteria)`|[FinalQueryBuilder]()|number|Returns the number of elements in the specified sequence that satisfies `criteria`
 `delete()`|[UpdateQueryBuilder]()|number|Deletes all documents in a sequence
-`delete(criteria)`|[UpdateQueryBuilder]()|number|Filters a sequence of document based on `criteria` and deletes all documents in resultset
+`delete(criteria)`|[UpdateQueryBuilder]()|number|Filters a sequence of document based on `criteria` and deletes all documents in result-set
 `first()`|[FinalQueryBuilder]()|object|Returns the first element of a sequence
 `first(criteria)`|[FinalQueryBuilder]()|object|Returns the first element of a sequence that satisfies specified `criteria`
 `insert(array)`|[FinalQueryBuilder]()|number|Inserts `array` of documents into a set
