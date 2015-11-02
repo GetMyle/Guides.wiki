@@ -25,7 +25,7 @@ Creating simple mylet is as easy as couple of clicks:
  2. Click `Create mylet` button
  3. Provide title for the mylet and click `Create` button
  4. On constructor page click `Build & Run` toolbar button
- 
+
 Congratulations you have just created and run your first mylet! Let's take a closer look at mylet structure.
 
 
@@ -33,14 +33,16 @@ Congratulations you have just created and run your first mylet! Let's take a clo
 
 Here is how IDE looks like:
 
-![myletprojectstructure](https://cloud.githubusercontent.com/assets/1598710/7922959/ea179648-086c-11e5-961d-1589553fc78f.png)
+![myletprojectstructure](myletprojectstructure)
 
 IDE is split into three main parts:
  - main toolbar:
 	- `Build & Run` - builds and opens mylet in new window
+    - `Run Last Build` - runs last mylet build in new window
+    - `Db` - opens up [database tools](#tools)
 	- `Publish` - builds and publishes current mylet version to market
-	- `View Output` - shows last output from hook or controller during mylet execution during development
 	- `Git (on branch)` - shows [source control](#collaboration-and-source-control) options
+    - `View Output` - shows last output from hook or controller during mylet execution during development
  - navigation pane on left hand side
  - content pane on right hand side that shows content of an active item in navigation pane and has own toolbar depending on the item:
 	- `Edit` - when in document view mode, switch to document editing mode
@@ -51,14 +53,13 @@ IDE is split into three main parts:
 	- `Install package` - when viewing [`bower.json`](#managing-front-end-dependencies) or [`package.json`](#managing-back-end-dependencies) is used to install a dependency
 	- `Add file` - when in folder mode, allows to create empty document or upload another one
 	- `Add folder` - when in folder mode, creates sub-folder
-	
+
 
 ### Mylet files
 
 Let's walk through project files of default mylet template:
- - `controllers/controller.js` - entry point for [mylet controller](#controller) - nodejs code that is executed when specific mylet URL is requested
- - `controllers/hook.js` - entry point for [mylet hook](#hook)  - nodejs code that is executed when new record appears 
- - `tables/table.table` - a JSON file with specific schema that has some table data to be used for [queries](#mylet-tables-and-queries)
+ - `api/controller.js` - entry point for [mylet controller](#controller) - nodejs code that is executed when specific mylet URL is requested
+ - `api/hook.js` - entry point for [mylet hook](#hook)  - nodejs code that is executed when new record appears
  - `views/index.js` - entry point for UI JavaScript
  - `views/index.ejs` - mylet HTML page; currently [EJS](http://www.embeddedjs.com/) templates are used
  - `views/layout.ejs` - layout [EJS](http://www.embeddedjs.com/) template page.
@@ -81,17 +82,17 @@ Mylet configuration is setup via `mylet.json` file. Take a look at it's schema w
   "title": undefined,
   "keywords": undefined,
   "icon": "icon.jpg",
-  "controllerJs": "controllers/controller.js",
-  "hookJs": "controllers/hook.js",
+  "controllerJs": "api/controller.js",
+  "hookJs": "api/hook.js",
   "indexJs": "views/index.js",
   "indexCss": "views/index.css",
   "indexView": "views/index.ejs",
-  "tableStore": "tables",
+  "migrationsDir": "migrations",
   "config": undefined
 }
 ```
 
-Where 
+Where
  - `title` - mylet title
  - `keywords` - array of strings that trigger [hook](#hook)  execution
  - `icon` - path to mylet icon
@@ -100,20 +101,12 @@ Where
  - `indexJs` - path to entry point of UI JavaScript
  - `indexCss` - path to UI CSS file
  - `indexView` - path to entry point of HTML
- - `tableStore` - path to a folder where to look for `*.table` files
+ - `migrationsDir` - path to a directory where DB schema files are placed
  - `config` - an object representing mylet custom configuration data
- 
+
 There is also support of `mylet.dev.json` file, that have the same schema. All properties in `mylet.json` are overridden with ones from `mylet.dev.json` when in development. Published mylets don't have such file.
 
-
-### Reading configuration
-
-`config` object can be accessed in [controller](#controller) or in [hook](#hook)  like this:
-
-```js
-var ctx = require("mylet-context");
-var config = ctx.mylet.config;
-```
+See [controller](#controller) and [hook](#hook) documentation for a way how to access `config` object.
 
 `config` object is not accessible from UI. You can use [controller](#controller) to pass config values to client side.
 
@@ -139,8 +132,6 @@ By default, starting page is `index.ejs`. This is [EJS](http://www.embeddedjs.co
 - `mylet` - mylet object with the following fields:
  - `title` - mylet title
  - `name` - mylet identifier
-
-__NOTE__: `__mylet_id` is required to be defined on page global JS scope in order to make `mylet-settings` and `mylet-query` modules working properly.
 
 Take a look at `views/layout.ejs` for example of what default layout renders.
 
@@ -192,51 +183,12 @@ require("./index.css");
 ```
 
 
-### Accessing user settings
+### Integractions with server
 
-User settings can be accessed by means of `mylet-settings` module:
+The only way for UI to interact with server is by means of [controller](#controller).
 
-```js
-var settings = require("mylet-settings");
-```
+To fire a controller endpoint do an HTTP request to `window.__controller_url_path_name` URL.
 
-`mylet-settings` module provides the following methods:
- - get(name, doneFn) - reads a setting with given name from server and calls `doneFn` callback function once the setting is read
- - set(name, value, doneFn) - stores a setting with name `name` on server with value `value` and calls `doneFn` callback function once the setting is stored
- 
-Example:
-
-```js
-settings.set("email", "hello@mail.ru");
-
-settings.get("email", function (value) {
-    console.log("email:", value);
-});
-```
-
-
-### Accessing tables
-
-Mylet tables can be accessed for querying by means of `mylet-query` module:
-
-```js
-var query = require('mylet-query')
-```
-
-Here is example of a query:
-
-```js
-query("master")
-    .select("phrase")
-    .where({
-        phrase: { $contains: "water"}
-    })
-    .then(function (data) {
-        // handle data here
-    });
-```
-
-See [Querying tables](https://github.com/GetMyle/Guides/wiki/Querying-tables) for more details on table queries.
 
 
 ### Managing front-end dependencies
@@ -272,6 +224,7 @@ Back-end code code has limitations:
  - code execution is limited to 10 seconds
  - (disk, network, memory limitations?, more to come...)
 
+Current version of nodejs is v4.1.0.
 
 ### Controller
 
@@ -286,15 +239,13 @@ $.getJSON(window.__controller_url_path_name);
 Here is example of a simple controller:
 
 ```js
-module.exports = function (req, res, mylet) {
-    res.end();
-};
+module.exports = (req, res, mylet) => res.end();
 ```
 
 Where:
  - `req` is http://expressjs.com/4x/api.html#req
  - `res` is http://expressjs.com/4x/api.html#res
- - `mylet` is 
+ - `mylet` is
 
  ```json
  {
@@ -303,10 +254,11 @@ Where:
     "keywords": [] || undefined,    // mylet keywords
     "config": {} || undefined,      // configuration object
     "url": "",                      // mylet URL
+    "controllerUrl": "",            // mylet controller URL
     "dir": ""                       // mylet dir
  }
  ```
- 
+
 Controller must complete execution by sending response back.
 
 
@@ -317,19 +269,19 @@ Hook is a nodejs code that is executed once new user record appears. Hook is sim
 Here is example of logging of newly appeared record:
 
 ```js
-module.exports = function (record, mylet) {
-    console.log(record);
-};
+module.exports = (record, mylet) => console.log(record);
 ```
 
 Where:
  - `record` is
- 
+
   ```json
   {
-       "time": "",             // in case of hook - record time
-       "timezoneOffset": 0,    // in case of hook - timezone offset (values on west are negative) 
-       "phrase": "",           // in case of hook - record phrase
+       "time": "",             // record time
+       "timezoneOffset": 0,    // timezone offset (values on west are negative)
+       "raw": "",              // record raw phrase
+       "trigger": "",          // a keyword that triggered the hook
+       "phrase": "",           // record phrase with trimmed trigger keyword
        "buffer": Buffer,       // raw audio buffer
        "location": {
            "longitude": 0,
@@ -338,8 +290,8 @@ Where:
        }
   }
   ```
-  
- - `mylet` is 
+
+ - `mylet` is
 
  ```json
  {
@@ -348,30 +300,31 @@ Where:
     "keywords": [] || undefined,    // mylet keywords
     "config": {} || undefined,      // configuration object
     "url": "",                      // mylet URL
+    "controllerUrl": "",            // mylet controller URL
     "dir": ""                       // mylet dir
  }
  ```
- 
+
 ### Accessing user settings
 
-`mylet-settings` module can be used to access user settings:
+User settings can be accessed by means of `mylet-settings` module:
+
+```js
+var settings = require("mylet-settings");
+```
+
+`mylet-settings` module provides the following methods:
+ - `get(name, doneFn)` - reads a setting with given name from server and returns completion promise
+ - `set(name, value, doneFn)` - stores a setting with name `name` and returns completion promise
+
 
 ```js
 settings.set("email", "hello@mail.ru")
-    .then(function () {
-        console.log("email setting is saved");
-    });
+    .then(() => console.log("email is saved"));
 
 settings.get("email")
-    .then(function (value) {
-        console.log("received email:", value);
-    });
+    .then(value => console.log("received email:", value));
 ```
-
-
-### Accessing tables
-
-Mylet tables can be accessed the same way as in [front-end code](#accessing-tables) - through `mylet-query` module.
 
 
 ### Managing back-end dependencies
@@ -384,7 +337,76 @@ Every time new package is installed all unused packages are pruned.
 
 To remove a package, just switch `package.js` to edit mode and remove corresponding line.
 
-__NOTE: Sometimes it happens that `Install package` method doesn't update `package.json` file. In this case you have to provide dependency manually.  
+__NOTE: Sometimes it happens that `Install package` method doesn't update `package.json` file. In this case you have to provide dependency manually.
+
+
+# Mylet database
+
+### Overview
+
+Each mylet has a database which is a collection of sets that is organized so that its contents can easily be accessed, managed, and updated.
+
+A database set is a collection of JSON documents.
+
+### Migrations
+
+A migration is a script to update a database. This is the only way to add, remove or rename a set.
+
+Migrations are usually placed in `migrations` directory. This can be changed in [`mylet.json`]((#configuration-files)).
+
+Each migration script has to export `up(db, mylet, data)` function that performs a migration, where:
+ - `db` - is a reference to database
+ - `mylet` - mylet object
+ - `data` - object that is read from a file with the same name as current migration script but with extension '.json'; the file has to contain valid JSON object
+
+Here is example of a migration script:
+
+```js
+module.exports = {
+    up: db => Promise.all([
+            db.addSet('history'),
+            db.addSet('contactList')
+        ])
+};
+```
+
+The code above creates two sets: `history` and `contactList`.
+
+Migration script files have strict naming convention - they have to have numeric names, so each subsequent script name is greater then previous one. This is needed to help mylet engine to see what migrations are missing for a current mylet installation.
+
+
+### Tools
+
+Mylet IDE provides a convenient way to play with a mylet database during development.
+
+![dbtools](dbtools)
+
+- `Drop all` - deletes all sets
+- `Import data...` - uploads a JSON file with structure:
+
+ ```json
+ {
+     "set1": [{}, {}]
+     "set2": [{}]
+ }
+ ```
+
+- `Export data` - downloads current database as JSON file
+- `Migrate` - performs migrations from migrations directory
+
+
+### Queries
+
+Mylet database can be accessed through `mylet-query` module:
+
+```js
+var query = require('mylet-query');
+
+query('food')
+    .then(food => console.log(food));
+```
+
+See [Mylet DB Queries](#queries) for more information.
 
 
 # Collaboration and source control
@@ -415,9 +437,9 @@ Currently only [BitBucket](https://bitbucket.org/) is supported as remote.
 
 On `Source Control` screen there are options two push and pull:
  - `Commit and Push` - commits current changes to current branch and pushes them to remote repo. __NOTE: force push is done.__
- - `Pull and Reset` - pulls changes from remote and __resets__ current branch to remote one. 
- 
-__NOTE: use these tools with caution because we currently don't support merging capabilities.__ 
+ - `Pull and Reset` - pulls changes from remote and __resets__ current branch to remote one.
+
+__NOTE: use these tools with caution because we currently don't support merging capabilities.__
 
 
 # Publishing

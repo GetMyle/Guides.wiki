@@ -3,9 +3,9 @@ __[Overview](#overview)__
 - [What skills are required to develop a mylet?](#what-skills-are-required-to-develop-a-mylet)
 
 __[Get started!](#get-started)__
-- [Creating first mylet!](#creating-first-mylet)
-- [Development environment!](#development-environment)
-- [Mylet files!](#mylet-files)
+- [Creating first mylet](#creating-first-mylet)
+- [Development environment](#development-environment)
+- [Mylet files](#mylet-files)
 
 
 __[Mylet configuration](#mylet-configuration)__
@@ -30,8 +30,14 @@ __[Back-end](#back-end)__
 - [Accessing tables](#accessing-tables)
 - [Managing back-end dependencies](#managing-back-end-dependencies)
 
-__[Collaboration and source control](#collaboration-and-source-control)__
+__[Mylet database](#mylet-database)__
 - [Overview](#overview-2)
+- [Migrations](#migrations)
+- [Tools](#tools)
+- [Queries](#queries)
+
+__[Collaboration and source control](#collaboration-and-source-control)__
+- [Overview](#overview-3)
 - [Managing branches](#managing-branches)
 - [Using remotes](#using-remotes)
 
