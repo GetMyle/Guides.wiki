@@ -386,18 +386,40 @@ Mylet IDE provides a convenient way to play with a mylet database during develop
 
  ```json
  {
-     "set1": [{}, {}]
+     "set1": [{}, {}],
      "set2": [{}]
  }
  ```
 
-- `Export data` - downloads current database as JSON file
+- `Export data` - downloads current database as a JSON file
 - `Migrate` - performs migrations from migrations directory
 
 
-### Queries
+### Database queries
 
-Mylet database can be accessed through `mylet-query` module:
+Database queries allows to add, remove, rename and update database sets.
+
+All database queries are done throught first argument of `up()` migration script. Here are awailable methods:
+
+- `addSet(name)` - add a set, result object allows to query the set (see [Mylet Set Queries](#queries))
+- `renameSet(oldName, newName)` - renames a set, result object allows to query the set (see [Mylet Set Queries](#queries))
+- `removeSet(name)` - removes a set
+- `query(name)` - queries a set (see [Mylet Set Queries](#queries))
+- `import` - imports JS object with the following schema:
+  ```json
+ {
+     "set1": [{}, {}],
+     "set2": [{}]
+ }
+ ```
+- `export` - exports mylet database into a JS oject
+- `list` - list available set names
+- `dropAll` - delets sets and their data
+
+
+### Set queries
+
+Mylet sets can be accessed through `mylet-query` module:
 
 ```js
 var query = require('mylet-query');
@@ -406,7 +428,11 @@ query('food')
     .then(food => console.log(food));
 ```
 
-See [Mylet DB Queries](#queries) for more information.
+Note in a migration script there are also two more ways to initiate a query:
+1. using `db.query('setname')`
+2. using a set reference, `db.addSet('setname')`, for example, returns one
+
+See [Mylet Set Queries](#queries) for more information.
 
 
 # Collaboration and source control
