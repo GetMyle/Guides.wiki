@@ -379,7 +379,7 @@ Migration script files have strict naming convention - they have to have numeric
 
 Mylet IDE provides a convenient way to play with a mylet database during development.
 
-![dbtools](dbtools)
+![](https://raw.githubusercontent.com/wiki/GetMyle/Guides/MyletDevGuide/dbtools.png)
 
 - `Drop all` - deletes all sets
 - `Import data...` - uploads a JSON file with structure:
