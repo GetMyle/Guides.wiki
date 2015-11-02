@@ -73,7 +73,7 @@ Let's walk through project files of default mylet template:
 
 # Mylet configuration
 
-### Configuration files
+### Configuration file
 
 Mylet configuration is setup via `mylet.json` file. Take a look at it's schema with default values:
 
@@ -104,13 +104,16 @@ Where
  - `migrationsDir` - path to a directory where DB schema files are placed
  - `config` - an object representing mylet custom configuration data
 
-There is also support of `mylet.dev.json` file, that have the same schema. All properties in `mylet.json` are overridden with ones from `mylet.dev.json` when in development. Published mylets don't have such file.
-
 See [controller](#controller) and [hook](#hook) documentation for a way how to access `config` object.
 
 `config` object is not accessible from UI. You can use [controller](#controller) to pass config values to client side.
 
 `config` object is read-only, any changes to it from controller/hook are not persisted.
+
+
+### Development configuration
+
+There is also support of `mylet.dev.json` file, that have the same schema. All properties in `mylet.json` are overridden with ones from `mylet.dev.json` when in development. Published mylets don't have such file.
 
 
 # Front-end
@@ -247,7 +250,7 @@ Where:
  - `res` is http://expressjs.com/4x/api.html#res
  - `mylet` is
 
- ```json
+ ```js
  {
     "name": "",                     // mylet identifier
     "title": "",                    // mylet title
@@ -275,7 +278,7 @@ module.exports = (record, mylet) => console.log(record);
 Where:
  - `record` is
 
-  ```json
+  ```js
   {
        "time": "",             // record time
        "timezoneOffset": 0,    // timezone offset (values on west are negative)
@@ -399,19 +402,21 @@ Mylet IDE provides a convenient way to play with a mylet database during develop
 
 Database queries allows to add, remove, rename and update database sets.
 
-All database queries are done throught first argument of `up()` migration script. Here are awailable methods:
+All database queries are done throught first argument of `up()` migration script. Here are available methods:
 
-- `addSet(name)` - add a set, result object allows to query the set (see [Mylet Set Queries](#queries))
+- `addSet(name)` - adds a set, result object allows to query the set (see [Mylet Set Queries](#queries))
 - `renameSet(oldName, newName)` - renames a set, result object allows to query the set (see [Mylet Set Queries](#queries))
 - `removeSet(name)` - removes a set
 - `query(name)` - queries a set (see [Mylet Set Queries](#queries))
 - `import` - imports JS object with the following schema:
+
   ```json
  {
      "set1": [{}, {}],
      "set2": [{}]
  }
  ```
+
 - `export` - exports mylet database into a JS oject
 - `list` - list available set names
 - `dropAll` - delets sets and their data
@@ -429,6 +434,7 @@ query('food')
 ```
 
 Note in a migration script there are also two more ways to initiate a query:
+
 1. using `db.query('setname')`
 2. using a set reference, `db.addSet('setname')`, for example, returns one
 
