@@ -400,7 +400,7 @@ Mylet IDE provides a convenient way to play with a mylet database during develop
 
 ### Database queries
 
-Database queries allows to add, remove, rename and update database sets.
+Database queries allow to add, remove, rename and update database sets.
 
 All database queries are done throught first argument of `up()` migration script. Here are available methods:
 
@@ -424,6 +424,8 @@ All database queries are done throught first argument of `up()` migration script
 
 ### Set queries
 
+Set queries is subset of database queries that only perform CRUD operations on a set. So no database schema changes (i.e. adding/removing sets) possible.
+
 Mylet sets can be accessed through `mylet-query` module:
 
 ```js
@@ -433,9 +435,9 @@ query('food')
     .then(food => console.log(food));
 ```
 
-Note in a migration script there are also two more ways to initiate a query:
+Note in a migration script set queries are accessed differently:
 
-1. using `db.query('setname')`
+1. using `db.query`
 2. using a set reference, `db.addSet('setname')`, for example, returns one
 
 See [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries) for more information.
