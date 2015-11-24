@@ -94,7 +94,14 @@ Mylet configuration is setup via `mylet.json` file. Take a look at it's schema w
 
 Where
  - `title` - mylet title
- - `keywords` - array of strings that trigger [hook](#hook)  execution
+ - `keywords` - an object with language-keywords map to trigger [hook](#hook) execution. Example:
+
+   ```js
+   {
+       "eng-USA": ["keyword 1", "keyword 2"],
+       "run-RUS": "ключевое слово 1"
+   }
+   ```
  - `icon` - path to mylet icon
  - `controllerJs` - path to a [controller](#controller) file
  - `hookJs` - path to a [hook](#hook)  file
