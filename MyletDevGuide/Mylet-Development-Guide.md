@@ -37,11 +37,11 @@ Here is how IDE looks like:
 
 IDE is split into three main parts:
  - main toolbar:
-	- `Build & Run` - builds and opens mylet in new window
+    - `Build & Run` - builds and opens mylet in new window
     - `Run Last Build` - runs last mylet build in new window
     - `Db` - opens up [database tools](#tools)
-	- `Publish` - builds and publishes current mylet version to market
-	- `Git (on branch)` - shows [source control](#collaboration-and-source-control) options
+    - `Publish` - builds and publishes current mylet version to market
+    - `Git (on branch)` - shows [source control](#collaboration-and-source-control) options
     - `View Output` - shows last output from hook or controller during mylet execution during development
  - navigation pane on left hand side
  - content pane on right hand side that shows content of an active item in navigation pane and has own toolbar depending on the item:
@@ -99,7 +99,7 @@ Where
    ```js
    {
        "eng-USA": ["keyword 1", "keyword 2"],
-       "run-RUS": "ключевое слово 1"
+       "rus-RUS": "ключевое слово 1"
    }
    ```
  - `icon` - path to mylet icon
