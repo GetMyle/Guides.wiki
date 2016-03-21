@@ -234,7 +234,7 @@ Back-end code code has limitations:
  - code execution is limited to 10 seconds
  - (disk, network, memory limitations?, more to come...)
 
-Current version of nodejs is v4.1.0.
+Current version of nodejs is v5.0.0.
 
 ### Controller
 
@@ -246,15 +246,41 @@ The URL can be retrieved on client side from global `__controller_url_path_name`
 $.getJSON(window.__controller_url_path_name);
 ```
 
-Here is example of a simple controller:
+Here is an example of a simple controller:
 
 ```js
-module.exports = (req, res, mylet) => res.end();
+module.exports = function (request, mylet) {
+    return Promise.resolve({ foo: 'bar' });
+};
 ```
 
 Where:
- - `req` is http://expressjs.com/4x/api.html#req
- - `res` is http://expressjs.com/4x/api.html#res
+ - `request` is
+
+ ```js
+ {
+    httpVersion: '',    // the HTTP version sent by the client
+    method: '',         // The request HTTP method as a string
+    url: {
+        protocol: '',   // the request protocol, lowercased
+        slashes: true,  // the protocol requires slashes after the colon
+        auth: '',       // the authentication information portion of a URL
+        host: '',       // the full lowercased host portion of the URL, including port information
+        port: '',       // the port number portion of the host
+        hostname: '',   // just the lowercased hostname portion of the host
+        hash: '',       // the 'fragment' portion of the URL including the pound-sign
+        search: '',     // the 'query string' portion of the URL, including the leading question mark
+        query: {},      // the querystring-parsed object
+        pathname: '',   // the path section of the URL, that comes after the host and before the query, including the initial slash if present. No decoding is performed
+        path: '',       // Concatenation of pathname and search. No decoding is performed
+        href: ''        // the full URL that was originally parsed. Both the protocol and host are lowercased
+    },
+    headers: {},        // the request headers object
+    rawHeaders: [],     // the raw request headers list exactly as they were received
+    payload: '' || {}   // the request payload
+ }
+ ```
+
  - `mylet` is
 
  ```js
@@ -269,37 +295,58 @@ Where:
  }
  ```
 
-Controller must complete execution by sending response back.
+A controller must return a Promise object. This is a way to let mylet engine know about completion of the controller logic.
 
+A value full-filled in the controller promise is send back to client. Here are possible values:
+
+ * `{ statusCode: 200, headers: {}, payload: 'foo' }` - so called **raw response object** is used to send to client `payload` with status code `statusCode` and headers `headers`
+ * `undefined` is tranlsated to `{ statusCode: 200 }`
+ * string is translated to `{ statusCode: 200, headers: { 'content-type': 'text/plain' }, payload: 'string value' }`
+ * buffer is translated to `{ statusCode: 200, headers: { 'content-type': 'application/octet-stream', payload: 'buffer converted to string' }`
+ * error object is translated to [Boom](https://github.com/hapijs/boom) object
+ * any other value is tranlsated to `{ statusCode: 200, headers: { 'content-type': 'application/json' }, payload: JSON.stringify(obj) }`
+
+There is also built-in helper module `controller-response` that is wrapper around building promisified response. Here is example of usage:
+
+```js
+const response = require('controller-response');
+
+module.exports = function (request, mylet) {
+    return response.status(201).json({ foo: 'bar' });
+};
+```
 
 ### Hook
 
-Hook is a nodejs code that is executed once new user record appears. Hook is similar to controller, but doesn't have `req` and `res` parameters in its execution context, but instead it has `record` parameter.
+Hook is a nodejs code that is executed once new user record appears. Hook is similar to controller, but doesn't have `request` parameter in its execution context, but instead it has `record` parameter.
 
 Here is example of logging of newly appeared record:
 
 ```js
-module.exports = (record, mylet) => console.log(record);
+module.exports = function (record, mylet) {
+    console.log(record);
+    return Promise.resolve();
+};
 ```
 
 Where:
  - `record` is
 
-  ```js
-  {
-       "time": "",             // record time
-       "timezoneOffset": 0,    // timezone offset (values on west are negative)
-       "raw": "",              // record raw phrase
-       "trigger": "",          // a keyword that triggered the hook
-       "phrase": "",           // record phrase with trimmed trigger keyword
-       "buffer": Buffer,       // raw audio buffer
-       "location": {
-           "longitude": 0,
-           "latitude": 0,
-           "altitude": 0
-       }
-  }
-  ```
+ ```js
+ {
+    "time": "",             // record time
+    "timezoneOffset": 0,    // timezone offset (values on west are negative)
+    "raw": "",              // record raw phrase
+    "trigger": "",          // a keyword that triggered the hook
+    "phrase": "",           // record phrase with trimmed trigger keyword
+    "buffer": Buffer,       // raw audio buffer
+    "location": {
+        "longitude": 0,
+        "latitude": 0,
+        "altitude": 0
+    }
+ }
+ ```
 
  - `mylet` is
 
@@ -364,7 +411,7 @@ A migration is a script to update a database. This is the only way to add, remov
 
 Migrations are usually placed in `migrations` directory. This can be changed in [`mylet.json`]((#configuration-files)).
 
-Each migration script has to export `up(db, mylet, data)` function that performs a migration, where:
+Each migration script has to export a function that performs a migration. The function has the following parameters:
  - `db` - is a reference to database
  - `mylet` - mylet object
  - `data` - object that is read from a file with the same name as current migration script but with extension '.json'; the file has to contain valid JSON object
@@ -372,11 +419,11 @@ Each migration script has to export `up(db, mylet, data)` function that performs
 Here is example of a migration script:
 
 ```js
-module.exports = {
-    up: db => Promise.all([
-            db.addSet('history'),
-            db.addSet('contactList')
-        ])
+module.exports = function (db, mylet, data) {
+    return Promise.all([
+        db.addSet('history'),
+        db.addSet('contactList')
+    ]);
 };
 ```
 
@@ -409,7 +456,7 @@ Mylet IDE provides a convenient way to play with a mylet database during develop
 
 Database queries allow to add, remove, rename and update database sets.
 
-All database queries are done throught first argument of `up()` migration script. Here are available methods:
+All database queries are done throught first argument migration script. Here are available methods:
 
 - `addSet(name)` - adds a set, result object allows to query the set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
 - `renameSet(oldName, newName)` - renames a set, result object allows to query the set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
