@@ -259,25 +259,25 @@ Where:
 
  ```js
  {
-    httpVersion: '',    // the HTTP version sent by the client
-    method: '',         // The request HTTP method as a string
-    url: {
-        protocol: '',   // the request protocol, lowercased
-        slashes: true,  // the protocol requires slashes after the colon
-        auth: '',       // the authentication information portion of a URL
-        host: '',       // the full lowercased host portion of the URL, including port information
-        port: '',       // the port number portion of the host
-        hostname: '',   // just the lowercased hostname portion of the host
-        hash: '',       // the 'fragment' portion of the URL including the pound-sign
-        search: '',     // the 'query string' portion of the URL, including the leading question mark
-        query: {},      // the querystring-parsed object
-        pathname: '',   // the path section of the URL, that comes after the host and before the query, including the initial slash if present. No decoding is performed
-        path: '',       // Concatenation of pathname and search. No decoding is performed
-        href: ''        // the full URL that was originally parsed. Both the protocol and host are lowercased
+    "httpVersion": '',    // the HTTP version sent by the client
+    "method": '',         // The request HTTP method as a string
+    "url": {
+        "protocol": '',   // the request protocol, lowercased
+        "slashes": true,  // the protocol requires slashes after the colon
+        "auth": '',       // the authentication information portion of a URL
+        "host": '',       // the full lowercased host portion of the URL, including port information
+        "port": '',       // the port number portion of the host
+        "hostname": '',   // just the lowercased hostname portion of the host
+        "hash": '',       // the 'fragment' portion of the URL including the pound-sign
+        "search": '',     // the 'query string' portion of the URL, including the leading question mark
+        "query": {},      // the querystring-parsed object
+        "pathname": '',   // the path section of the URL, that comes after the host and before the query, including the initial slash if present. No decoding is performed
+        "path": '',       // Concatenation of pathname and search. No decoding is performed
+        "href": ''        // the full URL that was originally parsed. Both the protocol and host are lowercased
     },
-    headers: {},        // the request headers object
-    rawHeaders: [],     // the raw request headers list exactly as they were received
-    payload: '' || {}   // the request payload
+    "headers": {},        // the request headers object
+    "rawHeaders": [],     // the raw request headers list exactly as they were received
+    "payload": '' || {}   // the request payload
  }
  ```
 
