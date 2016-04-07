@@ -193,7 +193,7 @@ require("./index.css");
 ```
 
 
-### Integractions with server
+### Integrations with server
 
 The only way for UI to interact with server is by means of [controller](#controller).
 
@@ -231,14 +231,14 @@ Output of a webpack job is a folder with the following files:
 - if new record appeared in a user account, then hook code handles that
 
 Back-end code code has limitations:
- - code execution is limited to 10 seconds
+ - code execution is limited to 1 minute
  - (disk, network, memory limitations?, more to come...)
 
-Current version of nodejs is v5.0.0.
+Current version of NodeJS is v5.0.0.
 
 ### Controller
 
-Controller is a node.js code that handles requests to a specific mylet URL.
+Controller is a NodeJS module that handles requests to a specific mylet URL.
 
 The URL can be retrieved on client side from global `__controller_url_path_name`. Example of a request to a controller:
 
@@ -249,7 +249,7 @@ $.getJSON(window.__controller_url_path_name);
 Here is an example of a simple controller:
 
 ```js
-module.exports = function (request, mylet) {
+module.exports = function (request, mylet, query, settings) {
     return Promise.resolve({ foo: 'bar' });
 };
 ```
@@ -295,7 +295,11 @@ Where:
  }
  ```
 
-A controller must return a Promise object. This is a way to let mylet engine know about completion of the controller logic.
+- `query` is [set query interface](#set-queries)
+
+- `settings` is [user settings interface](#accessing-user-settings)
+
+A controller must return a Promise object. This is a way to let mylet engine know about completion of the controller task.
 
 A value full-filled in the controller promise is send back to client. Here are possible values:
 
@@ -318,12 +322,12 @@ module.exports = function (request, mylet) {
 
 ### Hook
 
-Hook is a nodejs code that is executed once new user record appears. Hook is similar to controller, but doesn't have `request` parameter in its execution context, but instead it has `record` parameter.
+Hook is a NodeJS code that is executed once new user record appears. Hook is similar to controller, but doesn't have `request` parameter in its execution context, but instead it has `record` parameter.
 
 Here is example of logging of newly appeared record:
 
 ```js
-module.exports = function (record, mylet) {
+module.exports = function (record, mylet, query, settings) {
     console.log(record);
     return Promise.resolve();
 };
@@ -362,17 +366,17 @@ Where:
  }
  ```
 
+- `query` is [set query interface](#set-queries)
+
+- `settings` is [user settings interface](#accessing-user-settings)
+
 ### Accessing user settings
 
-User settings can be accessed by means of `mylet-settings` module:
+User settings can be accessed by means of `settings` argument of a controller/hook/migration function:
 
-```js
-var settings = require("mylet-settings");
-```
-
-`mylet-settings` module provides the following methods:
- - `get(name, doneFn)` - reads a setting with given name from server and returns completion promise
- - `set(name, value, doneFn)` - stores a setting with name `name` and returns completion promise
+`settings` interface has the following methods:
+ - `get(name)` - reads a setting with given name from server and returns completion promise
+ - `set(name, value)` - stores a setting with name `name` and returns completion promise
 
 
 ```js
@@ -415,11 +419,12 @@ Each migration script has to export a function that performs a migration. The fu
  - `db` - is a reference to database
  - `mylet` - mylet object
  - `data` - object that is read from a file with the same name as current migration script but with extension '.json'; the file has to contain valid JSON object
+ - `settings` is [user settings interface](#accessing-user-settings)
 
-Here is example of a migration script:
+Here is an example of a migration script:
 
 ```js
-module.exports = function (db, mylet, data) {
+module.exports = function (db, mylet, data, settings) {
     return Promise.all([
         db.addSet('history'),
         db.addSet('contactList')
@@ -456,7 +461,7 @@ Mylet IDE provides a convenient way to play with a mylet database during develop
 
 Database queries allow to add, remove, rename and update database sets.
 
-All database queries are done throught first argument migration script. Here are available methods:
+All database queries are done through first argument migration script. Here are available methods:
 
 - `addSet(name)` - adds a set, result object allows to query the set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
 - `renameSet(oldName, newName)` - renames a set, result object allows to query the set (see [Mylet Set Queries](https://github.com/GetMyle/Guides/wiki/Mylet-Set-Queries))
@@ -471,9 +476,9 @@ All database queries are done throught first argument migration script. Here are
  }
  ```
 
-- `export` - exports mylet database into a JS oject
+- `export` - exports mylet database into a JS object
 - `list` - list available set names
-- `dropAll` - delets sets and their data
+- `dropAll` - deletes sets and their data
 
 
 ### Set queries
