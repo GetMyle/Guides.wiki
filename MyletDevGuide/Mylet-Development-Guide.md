@@ -485,10 +485,7 @@ All database queries are done through first argument migration script. Here are 
 
 Set queries is subset of database queries that only perform CRUD operations on a set. So no database schema changes (i.e. adding/removing sets) possible.
 
-Mylet sets can be accessed through `mylet-query` module:
-
-```js
-var query = require('mylet-query');
+`query` interface is accessed through 3rd argument of a controller/hook function.
 
 query('food')
     .then(food => console.log(food));
