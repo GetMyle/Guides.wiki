@@ -134,14 +134,14 @@ Front-end files by default are put into `views` folder.
 
 ### Page
 
-By default, starting page is `index.ejs`. This is [EJS](http://www.embeddedjs.com/) template with the following globals available:
+By default, starting page is `index.ejs`. This is [EJS](http://www.embeddedjs.com/) template with `mylet` global variable that have the following properties:
 
-- `style` - path to a [built](#packaging) CSS bundle
-- `script` - path to a [built](#packaging) JS bundle
-- `controllerUrlPathName` - has a path to [controller](#controller)
-- `mylet` - mylet object with the following fields:
- - `title` - mylet title
- - `name` - mylet identifier
+- `styleUrl` - path to a [built](#packaging) CSS bundle
+- `scriptUrl` - path to a [built](#packaging) JS bundle
+- `controllerUrl` - [controller](#controller) URL
+- `url` - mylet URL
+- `title` - mylet title
+- `name` - mylet identifier
 
 Take a look at `views/layout.ejs` for example of what default layout renders.
 
